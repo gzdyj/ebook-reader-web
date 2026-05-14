@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    container_name: ebook-backend
+    restart: unless-stopped
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./data/ebooks.db
+      - UPLOAD_DIR=/app/uploads
+
+  frontend:
+    build: ./frontend
+    container_name: ebook-frontend
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
